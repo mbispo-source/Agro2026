@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Copa do Mundo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <h1>🏆 Portal Copa do Mundo</h1>
+            <nav>
+                <ul>
+                    <li><a href="#historia">História</a></li>
+                    <li><a href="#proxima-copa">Próxima Copa</a></li>
+                    <li><a href="#campeoes">Campeões</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Seção História -->
+        <section id="historia" class="card">
+            <h2>A História do Torneio</h2>
+            <p>Criada pela FIFA em 1930, a Copa do Mundo de Futebol ocorre a cada quatro anos e se tornou o maior evento esportivo do planeta, unindo nações e consagrando lendas do esporte.</p>
+        </section>
+
+        <!-- Seção Contador -->
+        <section id="proxima-copa" class="card highlight-card">
+            <h2>Contagem Regressiva para 2030</h2>
+            <p>A edição centenária está chegando! Tempo restante:</p>
+            <div id="countdown" class="countdown-timer">Carregando cronômetro...</div>
+        </section>
+
+        <!-- Seção Tabela Interativa -->
+        <section id="campeoes" class="card">
+            <h2>Maiores Campeões</h2>
+            <p>Clique em uma seleção para ver um detalhe rápido:</p>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Seleção</th>
+                            <th>Títulos</th>
+                            <th>Anos dos Títulos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="team-row" data-info="O único pentacampeão e único a jogar todas as edições!">
+                            <td>🇧🇷 Brasil</td>
+                            <td>5</td>
+                            <td>1958, 1962, 1970, 1994, 2002</td>
+                        </tr>
+                        <tr class="team-row" data-info="Tetracampeã mundial, famosa por sua solidez tática.">
+                            <td>🇩🇪 Alemanha</td>
+                            <td>4</td>
+                            <td>1954, 1974, 1990, 2014</td>
+                        </tr>
+                        <tr class="team-row" data-info="A 'Azzurra' também possui quatro estrelas no peito.">
+                            <td>🇮🇹 Itália</td>
+                            <td>4</td>
+                            <td>1934, 1938, 1982, 2006</td>
+                        </tr>
+                        <tr class="team-row" data-info="Atual campeã de 2022 liderada por Lionel Messi.">
+                            <td>🇦🇷 Argentina</td>
+                            <td>3</td>
+                            <td>1978, 1986, 2022</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="info-box" class="info-box hidden"></div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Portal Copa do Mundo. Desenvolvido com fins didáticos.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+/* Reset de estilos básicos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #0d5c3a; /* Verde futebol */
+    --secondary-color: #f4b41a; /* Amarelo ouro */
+    --dark-color: #1a1a1a;
+    --light-color: #f9f9f9;
+    --card-bg: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-color);
+    color: var(--dark-color);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Cabeçalho */
+.main-header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1.5rem 0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--secondary-color);
+}
+
+/* Seções e Cards */
+main {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    margin-bottom: 1.5rem;
+}
+
+.card h2 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    border-left: 5px solid var(--secondary-color);
+    padding-left: 10px;
+}
+
+.highlight-card {
+    background: linear-gradient(135s, var(--primary-color), #063d25);
+    color: white;
+}
+
+.highlight-card h2 {
+    color: var(--secondary-color);
+    border-left: 5px solid white;
+}
+
+/* Cronômetro */
+.countdown-timer {
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1rem;
+    border-radius: 6px;
+    letter-spacing: 1px;
+}
+
+/* Tabelas */
+.table-responsive {
+    overflow-x: auto;
+    margin-top: 1rem;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.data-table th, .data-table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #ddd;
+}
+
+.data-table th {
+    background-color: #f2f2f2;
+    color: var(--primary-color);
+}
+
+.team-row {
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.team-row:hover {
+    background-color: rgba(244, 180, 26, 0.15);
+}
+
+/* Caixa de Informações Dinâmica */
+.info-box {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background-color: #e8f5e9;
+    border-left: 4px solid var(--primary-color);
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Rodapé */
+.main-footer {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: var(--dark-color);
+    color: white;
+    font-size: 0.9rem;
+}
+
+Nós samos os aluno do colègio humberto. 1 ano c.
